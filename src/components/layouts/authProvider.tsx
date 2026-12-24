@@ -1,7 +1,7 @@
 'use client';
 
-import { getAuth, onAuthStateChanged, User } from "firebase/auth";
-import app from "@/lib/firebase";
+import { onAuthStateChanged, User } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 import { useState, createContext, useContext, useEffect } from "react";
 
@@ -17,7 +17,6 @@ export const useAuthData = () => useContext(AuthContext);
 
 const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
-    const auth = getAuth(app);
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, user => setUser(user));

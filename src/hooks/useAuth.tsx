@@ -1,20 +1,17 @@
 import { useState } from "react";
 import { createUserWithEmailAndPassword,
-        getAuth,
         signInWithEmailAndPassword,
         signOut,
         updateProfile,
         sendPasswordResetEmail
 } from "firebase/auth";
 
-import { provider, signInWithPopup, db } from "@/lib/firebase";
+import { auth, provider, signInWithPopup, db } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
-import app from "@/lib/firebase";
 import useUserInit from "@/hooks/useUserInit";
 
 const useAuth = () => {
-    const auth = getAuth(app);
     const [formErrorMessage, setformErrorMessage] = useState<string>('');
     const { mutate, isPending, isError } = useUserInit();
     

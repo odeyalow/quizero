@@ -1,22 +1,30 @@
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 import { getAuth, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDnhNX6O2boB9wrSm5RfdBnevGj2gAObbY",
-  authDomain: "quizero-pp.firebaseapp.com",
-  projectId: "quizero-pp",
-  storageBucket: "quizero-pp.firebasestorage.app",
-  messagingSenderId: "793468637624",
-  appId: "1:793468637624:web:7428cb0a621a37170fbf4d",
-  measurementId: "G-6W7MYT5RYG"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-const app = initializeApp(firebaseConfig);
+if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+  throw new Error(
+    "Firebase config is missing. Copy .env.example to .env.local and fill in the NEXT_PUBLIC_FIREBASE_* values."
+  );
+}
+
+// Reuse the existing app on hot reload / repeated imports instead of re-initializing.
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const storage = getStorage(app);
+const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
-export { db, storage, signInWithPopup, provider };
-export default app
+export { db, storage, auth, signInWithPopup, provider };
+export default app;
